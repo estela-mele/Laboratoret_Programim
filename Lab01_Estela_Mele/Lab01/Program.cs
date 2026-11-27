@@ -1,7 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 
-Console.WriteLine("=== Aplikacioni StudentDB ===");
-Console.WriteLine($"Versioni i Runtime: {Environment.Version}");
+Console.WriteLine($"Versioni i runtime-it: {Environment.Version}");
 string connectionString = @"Server=.\SQLEXPRESS;Database=StudentDB;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;";
 
 try
@@ -12,7 +11,7 @@ try
     using SqlCommand command = new SqlCommand(query, connection);
     object? result = command.ExecuteScalar();
     int studentCount = Convert.ToInt32(result);
-    Console.WriteLine($"Numri i studentëve: {studentCount}");
+    Console.WriteLine($"Numri i rreshtave tek Studentet: {studentCount}");
 }
 catch (SqlException ex)
 {
@@ -25,5 +24,5 @@ catch (Exception ex)
     Console.WriteLine(ex.Message);
 }
 
-Console.WriteLine("\nShtyp në tastier diçka për të dalë...");
+Console.WriteLine("\n---Shtyp diçka në tastier për të dalë");
 Console.ReadKey();
